@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-233112-AF63-GreenfieldEventualCombinatorialBertrandPairing",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Say that $f$ has the combinatorial Bertrand property eventually if there exists a single nonnegative integer $K$ such that for every integer $k>K$, the entire index set $\\{1,\\ldots,2k\\}$ can be partitioned into $k$ disjoint pairs. For each pair $\\{i,j\\}$, the sum $f(i)+f(j)$ must be prime. Equal values at distinct indices count as separate entries.\n\nDoes every $f$ satisfying the stated hypotheses have this eventual property if and only if the two-variable polynomial $f(x)+f(y)$ is irreducible and has content $1$?",
+          "title": "Greenfield and Greenfield’s conjecture on eventual combinatorial Bertrand pairing",
+          "value": "The question asks whether irreducibility and coefficient content one characterize when every sufficiently long even prefix of a positive integer polynomial sequence admits a partition into pairs with prime sums."
+        },
+        "zh": {
+          "statement": "如果存在同一个非负整数 $K$，使得对每个整数 $k>K$，都能把完整的指标集 $\\{1,\\ldots,2k\\}$ 划分成 $k$ 个互不相交的二元组，且每组 $\\{i,j\\}$ 的和 $f(i)+f(j)$ 都是素数，就称 $f$ 最终具有组合伯特兰性质。不同指标对应的相同值按不同项处理。\n\n对每个满足上述假设的 $f$，它最终具有组合伯特兰性质是否当且仅当二元多项式 $f(x)+f(y)$ 不可约且内容为 $1$？",
+          "title": "两位格林菲尔德提出的最终组合伯特兰配对猜想",
+          "value": "此题询问对每个在正整数上恒正的整系数多项式，二元和式不可约且系数内容为一，是否恰好刻画了每个足够长的偶长度完整前缀都能分成和为素数的二元组。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Lawrence E. Greenfield",
+          "Stephen J. Greenfield"
+        ],
+        "locator": "Conjecture One in Conjectures and Definition Two in Easy results",
+        "path": "README.md",
+        "prior_credit": "Lawrence E. Greenfield and Stephen J. Greenfield posed the conjecture in the cited article. Trureturing formalized a counterexample to the sufficiency direction, refuting the equivalence.",
+        "revision": "27c310c6dfd5e8a01de87a2cdf0ae900c8d1730f",
+        "sha256": "67f7ea38d22225f30219dd204566c0106dfbf612cc8e2b024ba4e3378f6d22c0"
+      },
+      "state": "preparing",
+      "target_digest": "a05757d9c804b8b8ebaf4cb29f1f29ef0991d69a8239d71fd15f4060545b2071"
+    }
+  }
 }
