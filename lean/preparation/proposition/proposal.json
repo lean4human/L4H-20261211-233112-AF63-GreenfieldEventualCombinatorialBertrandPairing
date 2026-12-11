@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $f\\in\\mathbb Z[t]$ satisfy $f(n)>0$ for every positive integer $n$.",
+      "id": "positive-integer-polynomials",
+      "lean_fragment": "∀ f : Polynomial ℤ,\n    (∀ n : ℕ, 0 < n → 0 < f.eval (n : ℤ)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exists a single nonnegative integer $K$ such that for every integer $k>K$",
+      "id": "single-threshold",
+      "lean_fragment": "∃ K : ℕ, ∀ k > K, ∃ partner : ℕ → ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the entire index set $\\{1,\\ldots,2k\\}$ can be partitioned into $k$ disjoint pairs. For each pair $\\{i,j\\}$, the sum $f(i)+f(j)$ must be prime. Equal values at distinct indices count as separate entries.",
+      "id": "complete-prime-pairing",
+      "lean_fragment": "∀ i < 2 * k,\n        partner i < 2 * k ∧ partner (partner i) = i ∧ partner i ≠ i ∧\n          Nat.Prime ((f.eval ((i + 1 : ℕ) : ℤ) +\n            f.eval ((partner i + 1 : ℕ) : ℤ)).toNat)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The content of an integer polynomial is the nonnegative greatest common divisor of its coefficients.",
+      "id": "sum-polynomial-and-content",
+      "lean_fragment": "let p : MvPolynomial (Fin 2) ℤ :=\n        Polynomial.eval₂ MvPolynomial.C (MvPolynomial.X 0) f +\n          Polynomial.eval₂ MvPolynomial.C (MvPolynomial.X 1) f\n      let content : ℕ := p.support.gcd fun m => (p.coeff m).natAbs",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every $f$ satisfying the stated hypotheses have this eventual property if and only if the two-variable polynomial $f(x)+f(y)$ is irreducible and has content $1$?",
+      "id": "full-characterization",
+      "lean_fragment": "↔\n        Irreducible p ∧ content = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-27c310c6dfd5e8a01de87a2cdf0ae900c8d1730f",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement specifies one eventual threshold, encodes each partition by an involution without fixed points on the indices, and treats irreducibility and coefficient content in the integer polynomial ring.",
+      "credit": "Lawrence E. Greenfield and Stephen J. Greenfield posed Conjecture One and gave Definition Two in their Journal of Integer Sequences article published in 1998. Trureturing formalized a quadratic counterexample to the sufficiency direction.",
+      "motivation": "Bertrand's postulate yields prime-sum pairings of even prefixes of the positive integers. The Greenfields ask whether two algebraic properties characterize when these pairings persist for sequences of positive polynomial values.",
+      "statement": "Say that $f$ has the combinatorial Bertrand property eventually if there exists a single nonnegative integer $K$ such that for every integer $k>K$, the entire index set $\\{1,\\ldots,2k\\}$ can be partitioned into $k$ disjoint pairs. For each pair $\\{i,j\\}$, the sum $f(i)+f(j)$ must be prime. Equal values at distinct indices count as separate entries.\n\nDoes every $f$ satisfying the stated hypotheses have this eventual property if and only if the two-variable polynomial $f(x)+f(y)$ is irreducible and has content $1$?",
+      "title": "Greenfield and Greenfield’s conjecture on eventual combinatorial Bertrand pairing"
+    },
+    "zh": {
+      "contribution": "形式化明确量化一个统一门槛，用指标上的无不动点对合表达每个完整前缀的配对，并在整系数多项式环中表达不可约性与系数内容。",
+      "credit": "劳伦斯·格林菲尔德与斯蒂芬·格林菲尔德在一九九八年发表于整数序列期刊的论文中提出猜想一并给出定义二。Trureturing 形式化了否证充分性的二次多项式反例。",
+      "motivation": "伯特兰公设可以推出正整数序列的偶长前缀存在和为素数的配对。两位格林菲尔德进一步询问，两项代数条件能否刻画多项式正值序列从某一长度起总能完成这种配对。",
+      "statement": "如果存在同一个非负整数 $K$，使得对每个整数 $k>K$，都能把完整的指标集 $\\{1,\\ldots,2k\\}$ 划分成 $k$ 个互不相交的二元组，且每组 $\\{i,j\\}$ 的和 $f(i)+f(j)$ 都是素数，就称 $f$ 最终具有组合伯特兰性质。不同指标对应的相同值按不同项处理。\n\n对每个满足上述假设的 $f$，它最终具有组合伯特兰性质是否当且仅当二元多项式 $f(x)+f(y)$ 不可约且内容为 $1$？",
+      "title": "两位格林菲尔德提出的最终组合伯特兰配对猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-233112-AF63-GreenfieldEventualCombinatorialBertrandPairing",
+  "review_scope": {
+    "boundary_cases": "The strict threshold permits zero and excludes half-length zero from every required prefix. Repeated values at different indices and positive constant polynomials are included.",
+    "correspondence": {
+      "conclusion": "The existence of prime-sum pairings for every sufficiently long even prefix is equivalent to the sum polynomial being irreducible and having coefficient content one.",
+      "correspondence": "One-based evaluation matches the full prefix and keeps repeated values as separate entries. Positivity preserves primality when the sum is viewed as a natural number.",
+      "definitions": "A full pairing is represented by an involution without fixed points on the finite prefix of indices. Content is the nonnegative greatest common divisor of the coefficients of the bivariate sum.",
+      "hypotheses": "The polynomial has integer coefficients, takes strictly positive values at all positive integer inputs and is quantified without a degree restriction.",
+      "reviewer": "site-review-ZUFgtp5QtyKsaNxoUZP3-_zaINscsafEDvOmOn0ef8Y",
+      "scope": "The target is the whole of Conjecture One. The article leaves the irreducibility ring implicit and the frozen assumptions specify the two-variable integer polynomial ring used by the fixed reference.",
+      "source_statement": "The external source is Lawrence E. and Stephen J. Greenfield's 1998 journal article, Conjecture One, read with Definition Two and the immediately following definition of coefficient content."
+    },
+    "dependencies": "The target expresses polynomial evaluation, finite pairing, primality and coefficient content with Mathlib definitions. The subsequent disproof comes from the fixed Trureturing declaration for this exact integer-ring statement.",
+    "domains": "Polynomial inputs are univariate with integer coefficients. Sequence inputs and prefix lengths are positive integers, the threshold is a natural number, and the sum uses two independent variables over the integers.",
+    "nonvacuity": "There are admissible polynomials, such as the identity polynomial, and every threshold has larger positive half-lengths. The recorded quadratic counterexample satisfies the two algebraic conditions.",
+    "preparer": "site-publication-27c310c6dfd5e8a01de87a2cdf0ae900c8d1730f",
+    "reviewer": "site-review-ZUFgtp5QtyKsaNxoUZP3-_zaINscsafEDvOmOn0ef8Y",
+    "source_sha256": "67f7ea38d22225f30219dd204566c0106dfbf612cc8e2b024ba4e3378f6d22c0",
+    "target_digest": "a05757d9c804b8b8ebaf4cb29f1f29ef0991d69a8239d71fd15f4060545b2071"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Lawrence E. Greenfield",
+      "Stephen J. Greenfield"
+    ],
+    "locator": "Conjecture One in Conjectures and Definition Two in Easy results",
+    "path": "README.md",
+    "prior_credit": "Lawrence E. Greenfield and Stephen J. Greenfield posed the conjecture in the cited article. Trureturing formalized a counterexample to the sufficiency direction, refuting the equivalence.",
+    "revision": "27c310c6dfd5e8a01de87a2cdf0ae900c8d1730f",
+    "sha256": "67f7ea38d22225f30219dd204566c0106dfbf612cc8e2b024ba4e3378f6d22c0"
+  },
+  "source_digest": "67f7ea38d22225f30219dd204566c0106dfbf612cc8e2b024ba4e3378f6d22c0",
+  "sources": {
+    "README.md": {
+      "sha256": "67f7ea38d22225f30219dd204566c0106dfbf612cc8e2b024ba4e3378f6d22c0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ f : Polynomial ℤ,\n    (∀ n : ℕ, 0 < n → 0 < f.eval (n : ℤ)) →\n      let p : MvPolynomial (Fin 2) ℤ :=\n        Polynomial.eval₂ MvPolynomial.C (MvPolynomial.X 0) f +\n          Polynomial.eval₂ MvPolynomial.C (MvPolynomial.X 1) f\n      let content : ℕ := p.support.gcd fun m => (p.coeff m).natAbs\n      (∃ K : ℕ, ∀ k > K, ∃ partner : ℕ → ℕ, ∀ i < 2 * k,\n        partner i < 2 * k ∧ partner (partner i) = i ∧ partner i ≠ i ∧\n          Nat.Prime ((f.eval ((i + 1 : ℕ) : ℤ) +\n            f.eval ((partner i + 1 : ℕ) : ℤ)).toNat)) ↔\n        Irreducible p ∧ content = 1\n",
+    "state": "preparing",
+    "target_digest": "a05757d9c804b8b8ebaf4cb29f1f29ef0991d69a8239d71fd15f4060545b2071"
+  },
+  "target_id": "proposition"
+}
