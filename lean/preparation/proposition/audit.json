@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The natural input zero is excluded by the positive-input guard. The statement includes positive constant polynomials because the article specifies no minimum degree.",
+      "clause": "positive-integer-polynomials",
+      "conclusion": "The positivity hypothesis applies to the full equivalence for the chosen polynomial. It supplies positivity of each sequence value used in any pair.",
+      "definitions": "Polynomial over the integers is the univariate coefficient domain in the article. Casting the positive natural input to an integer gives the article's evaluation.",
+      "dependencies": "Integer coefficients, the canonical cast of the input and polynomial evaluation suffice for this hypothesis. No primality of individual values is assumed.",
+      "hypotheses": "Strict positivity at every positive integer is exactly the antecedent in the published conjecture and holds before either direction of the equivalence is used.",
+      "nonvacuity": "The identity polynomial is strictly positive at each positive input, so there are polynomials satisfying the universal statement's antecedent.",
+      "quantifiers": "The outer universal quantifier ranges over every integer polynomial. Within its hypothesis, every positive integer is tested for positivity.",
+      "scope_and_credit": "These are the two hypotheses of Lawrence E. and Stephen J. Greenfield's Conjecture One, at lines 405 and 406 of the fixed journal HTML.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Threshold zero includes every positive half-length. Any originally smaller threshold can be raised to zero without weakening the eventual existence claim.",
+      "clause": "single-threshold",
+      "conclusion": "Each half-length above the single threshold has its own complete pairing witness, as allowed by the article's definition.",
+      "definitions": "Definition Two applies eventual pairing to the sequence of values at the positive integers. The half-length determines an even prefix and its pairing.",
+      "dependencies": "The existential partner at each half-length is interpreted by closure in the prefix, the two-step return, distinct indices and the prime-sum condition.",
+      "hypotheses": "The condition on the half-length is the strict comparison with the threshold. The resulting prefixes are among those to which the positivity hypothesis applies.",
+      "nonvacuity": "Every finite threshold has a successor above it. The universal requirement therefore always tests at least one positive even prefix.",
+      "quantifiers": "For the given polynomial there is one threshold, followed by a universal quantifier over all larger half-lengths and an existential partner map for each.",
+      "scope_and_credit": "This is Definition Two at HTML lines 134 through 140, used by the Greenfields in Conjecture One. Definition One states the separate all-prefix property.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Values can repeat while indices stay distinct. Map values outside the prefix are unrestricted. At half-length one the sole possible pair joins the two entries.",
+      "clause": "complete-prime-pairing",
+      "conclusion": "The orbits partition the complete prefix into exactly its half-length many pairs. A partition gives the converse representation by exchanging the two indices in each pair.",
+      "definitions": "Closure, the two-step return and the prohibition of fixed points give disjoint orbits of size two. Adding one translates the zero-based indices to the article's sequence.",
+      "dependencies": "Integer sums are positive by the standing hypothesis. Conversion to natural numbers preserves their values, so natural primality has the stated meaning.",
+      "hypotheses": "Both entries in each orbit are in the prefix. Their one-based inputs are positive, so the polynomial hypothesis makes both summands positive integers.",
+      "nonvacuity": "All eligible half-lengths are positive. For the first permitted length when the threshold is zero, the map must exchange the two available indices and certify their sum.",
+      "quantifiers": "For the selected partner map, every index within the even prefix obeys all four pairing conditions. The conditions concern every pair in the partition.",
+      "scope_and_credit": "The full-prefix pairing is in Definition Two. The graph description at HTML lines 418 through 420 confirms that the vertices are indices and the adjacency test is a prime sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero coefficients do not change a greatest common divisor, so restricting to the support preserves content. A constant sum has its absolute constant as content.",
+      "clause": "sum-polynomial-and-content",
+      "conclusion": "The two resulting local names stand for the article's bivariate sum and its coefficient content. These are exactly the objects used on the right of the equivalence.",
+      "definitions": "The two substitutions put the same polynomial in separate indeterminates. Absolute coefficient values with a natural greatest common divisor implement nonnegative content.",
+      "dependencies": "The two distinct indices of the variable type correspond to the two formal indeterminates. The coefficient support is computed after adding the two evaluated polynomials.",
+      "hypotheses": "The coefficients in both evaluations lie in the integers, by the standing coefficient hypothesis. The construction applies to any polynomial allowed by that hypothesis.",
+      "nonvacuity": "For an eligible polynomial the value of the sum at two unit inputs is positive. Thus the sum polynomial is nonzero even though the content definition also handles empty support.",
+      "quantifiers": "The same already quantified polynomial defines one two-variable sum. The coefficient greatest common divisor ranges over the finite support of that sum polynomial.",
+      "scope_and_credit": "The sum and the content are specified in the Greenfields' Conjecture One and the sentence following it at HTML line 413. The manuscript states the integer coefficient ring convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equivalence includes eligible constants and all other degrees. It also retains every positive half-length above an admissible threshold through the eventual predicate.",
+      "clause": "full-characterization",
+      "conclusion": "The left-to-right direction gives both algebraic conditions from eventual pairing. The right-to-left direction gives eventual pairing from their conjunction.",
+      "definitions": "Irreducibility is in the ring of two-variable integer polynomials, the convention identified in the frozen assumptions. Content one is an equality with the natural number one.",
+      "dependencies": "The equivalence uses the previously matched eventual property, bivariate substitution and greatest common divisor. The prior solution falsifies sufficiency of the conjunction.",
+      "hypotheses": "Both directions share the integer-coefficient and positive-value antecedent. In the sufficiency direction the two algebraic conditions are assumed together.",
+      "nonvacuity": "The fixed upstream certificate supplies an eligible quadratic satisfying both algebraic conditions and failing eventual pairing, which exhibits a nonempty domain for sufficiency.",
+      "quantifiers": "For every eligible polynomial the equivalence compares its eventual pairing property with the conjunction about its sum polynomial. Both directions apply to that same polynomial.",
+      "scope_and_credit": "The Greenfields posed the complete equivalence in Conjecture One. The Trureturing Blueprint Theorem One dot One records the subsequent formal counterexample under the integer-ring reading.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2548e77ade7fb66e526cd866790e9f8cc1fa7f500480c6d4cfa5b5716f9499e2",
+  "repository": "lean4human/L4H-20261211-233112-AF63-GreenfieldEventualCombinatorialBertrandPairing",
+  "reviewer_operation": "site-review-ZUFgtp5QtyKsaNxoUZP3-_zaINscsafEDvOmOn0ef8Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement accounts for Definition Two's single threshold, all larger even prefixes, and disjoint pairs with prime sums. It carries Conjecture One's integer coefficients, positivity at every positive integer, two-variable sum, irreducibility, coefficient content one and both directions of the equivalence. The article leaves the irreducibility ring implicit. The frozen assumptions make the integer polynomial ring explicit, matching the registered formal counterexample.",
+  "source_digest": "67f7ea38d22225f30219dd204566c0106dfbf612cc8e2b024ba4e3378f6d22c0",
+  "target_id": "proposition"
+}
