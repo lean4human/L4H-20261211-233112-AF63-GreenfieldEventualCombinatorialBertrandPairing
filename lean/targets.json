@@ -24,6 +24,30 @@
           "value": "此题询问对每个在正整数上恒正的整系数多项式，二元和式不可约且系数内容为一，是否恰好刻画了每个足够长的偶长度完整前缀都能分成和为素数的二元组。"
         }
       },
+      "review": {
+        "boundary_cases": "The strict threshold permits zero and excludes half-length zero from every required prefix. Repeated values at different indices and positive constant polynomials are included.",
+        "correspondence": {
+          "conclusion": "The existence of prime-sum pairings for every sufficiently long even prefix is equivalent to the sum polynomial being irreducible and having coefficient content one.",
+          "correspondence": "One-based evaluation matches the full prefix and keeps repeated values as separate entries. Positivity preserves primality when the sum is viewed as a natural number.",
+          "definitions": "A full pairing is represented by an involution without fixed points on the finite prefix of indices. Content is the nonnegative greatest common divisor of the coefficients of the bivariate sum.",
+          "hypotheses": "The polynomial has integer coefficients, takes strictly positive values at all positive integer inputs and is quantified without a degree restriction.",
+          "reviewer": "site-review-ZUFgtp5QtyKsaNxoUZP3-_zaINscsafEDvOmOn0ef8Y",
+          "scope": "The target is the whole of Conjecture One. The article leaves the irreducibility ring implicit and the frozen assumptions specify the two-variable integer polynomial ring used by the fixed reference.",
+          "source_statement": "The external source is Lawrence E. and Stephen J. Greenfield's 1998 journal article, Conjecture One, read with Definition Two and the immediately following definition of coefficient content."
+        },
+        "dependencies": "The target expresses polynomial evaluation, finite pairing, primality and coefficient content with Mathlib definitions. The subsequent disproof comes from the fixed Trureturing declaration for this exact integer-ring statement.",
+        "domains": "Polynomial inputs are univariate with integer coefficients. Sequence inputs and prefix lengths are positive integers, the threshold is a natural number, and the sum uses two independent variables over the integers.",
+        "evidence": {
+          "audit_sha256": "ce7c885b0a934d84e4a9c73574e5dc2010d0d2aadf32742959f85d9b3c306baa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2548e77ade7fb66e526cd866790e9f8cc1fa7f500480c6d4cfa5b5716f9499e2"
+        },
+        "nonvacuity": "There are admissible polynomials, such as the identity polynomial, and every threshold has larger positive half-lengths. The recorded quadratic counterexample satisfies the two algebraic conditions.",
+        "preparer": "site-publication-27c310c6dfd5e8a01de87a2cdf0ae900c8d1730f",
+        "reviewer": "site-review-ZUFgtp5QtyKsaNxoUZP3-_zaINscsafEDvOmOn0ef8Y",
+        "source_sha256": "67f7ea38d22225f30219dd204566c0106dfbf612cc8e2b024ba4e3378f6d22c0",
+        "target_digest": "a05757d9c804b8b8ebaf4cb29f1f29ef0991d69a8239d71fd15f4060545b2071"
+      },
       "source": {
         "authors": [
           "Lawrence E. Greenfield",
@@ -35,7 +59,7 @@
         "revision": "27c310c6dfd5e8a01de87a2cdf0ae900c8d1730f",
         "sha256": "67f7ea38d22225f30219dd204566c0106dfbf612cc8e2b024ba4e3378f6d22c0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a05757d9c804b8b8ebaf4cb29f1f29ef0991d69a8239d71fd15f4060545b2071"
     }
   }
